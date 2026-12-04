@@ -1,0 +1,43 @@
+{
+  "name": "emailflare1",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "emailflare",
+      "database_id": "0222f81b-5265-450e-a8cb-238460877798",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "RATE_LIMIT_KV",
+      "id": "0976977ec5224a559c58c1d6983fd8ea"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "ATTACHMENTS",
+      "bucket_name": "emailflare-attachments"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "EMAIL_QUEUE",
+        "queue": "emailflare-email-queue"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "emailflare-email-queue",
+        "max_batch_size": 10,
+        "max_batch_timeout": 30
+      }
+    ]
+  },
+  "vars": {
+    "PUBLIC_URL": "https://emailflare1.satish39087456.workers.dev",
+    "INBOX_WORKER_NAME": "emailflare1",
+    "CF_DAILY_LIMIT": "1000"
+  }
+}
